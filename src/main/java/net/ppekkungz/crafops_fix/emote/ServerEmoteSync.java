@@ -45,6 +45,11 @@ public final class ServerEmoteSync {
                 ok = true;
                 emoteId = played.getLeft().getUuid();
                 tick = played.getRight() == null ? 0 : played.getRight();
+                if (CraftOpsConfig.get().debug.syncServer) {
+                    System.out.println("[CrafOps sync] server: target=" + target.getName().getString()
+                            + " emote=" + emoteId + " tick=" + tick + " length=" + played.getLeft().getLength()
+                            + " infinite=" + played.getLeft().isInfinite());
+                }
             }
         }
 

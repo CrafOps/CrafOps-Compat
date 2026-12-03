@@ -22,6 +22,18 @@ public final class CraftOpsConfig {
 
     public EmoteSection emote = new EmoteSection();
 
+    public DebugSection debug = new DebugSection();
+
+    /** log สำหรับดีบัก ปิดไว้เป็นค่าเริ่มต้น เปิดได้เฉพาะตอนต้องการตรวจปัญหา */
+    public static final class DebugSection {
+        /** พิมพ์ log การซิงก์ฝั่ง client (เครื่องที่กดซิงก์) */
+        public boolean syncClient = false;
+        /** พิมพ์ log การซิงก์ฝั่ง server (เครื่องที่เป็น host / เซิร์ฟเวอร์) */
+        public boolean syncServer = false;
+        /** พิมพ์เวลาที่ใช้โหลด emote ตอนเปิดหน้า emote */
+        public boolean timing = false;
+    }
+
     public static final class EmoteSection {
         /** เปิดการแยกโฟลเดอร์ของ emote ภายนอก */
         public boolean foldersEnabled = true;
@@ -61,6 +73,9 @@ public final class CraftOpsConfig {
         instance = loaded != null ? loaded : new CraftOpsConfig();
         if (instance.emote == null) {
             instance.emote = new EmoteSection();
+        }
+        if (instance.debug == null) {
+            instance.debug = new DebugSection();
         }
         instance.sanitize();
         instance.save();

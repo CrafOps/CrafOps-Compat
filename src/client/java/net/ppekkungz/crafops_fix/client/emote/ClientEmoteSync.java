@@ -4,12 +4,14 @@ import dev.kosmx.playerAnim.core.data.KeyframeAnimation;
 import io.github.kosmx.emotes.executor.emotePlayer.IEmotePlayerEntity;
 import io.github.kosmx.emotes.main.EmoteHolder;
 import io.github.kosmx.emotes.main.emotePlay.EmotePlayer;
+import io.github.kosmx.emotes.main.network.ClientEmotePlay;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.ppekkungz.crafops_fix.config.CraftOpsConfig;
 import net.ppekkungz.crafops_fix.emote.EmoteSyncChannels;
 
 import java.util.UUID;
@@ -52,10 +54,31 @@ public final class ClientEmoteSync {
             return;
         }
 
-        ((IEmotePlayerEntity<?>) local).playEmote(animation, tick, false);
         Player target = mc.level.getPlayerByUUID(targetId);
+        boolean debug = CraftOpsConfig.get().debug.syncClient;
+        Object targetTick = debug ? describeTick(target) : null;
+        ((IEmotePlayerEntity<?>) local).playEmote(animation, tick, false);
+        // แจ้ง server ว่าเราเล่น emote นี้ที่ tick นี้ เพื่อให้ผู้เล่นคนอื่นเห็นการซิงก์ด้วย
+        ClientEmotePlay.clientRepeatLocalEmote(animation, tick, null);
+        if (debug) {
+            System.out.println("[CrafOps sync] client: received tick=" + tick + " anim=" + animation.getUuid()
+                    + " length=" + animation.getLength() + " targetLocalTick=" + targetTick
+                    + " localTickAfterPlay=" + describeTick(local));
+        }
         String name = target == null ? "player" : target.getName().getString();
         local.displayClientMessage(Component.literal("Synced emote with " + name), true);
+    }
+
+    /** tick ปัจจุบันของ EmotePlayer ของผู้เล่น (ใช้ดูว่า client สองฝั่งนับตรงกันหรือไม่) */
+    private static Object describeTick(Player player) {
+        if (player == null) {
+            return "null";
+        }
+        Object emote = ((IEmotePlayerEntity<?>) player).getEmote();
+        if (emote instanceof EmotePlayer<?> playing) {
+            return playing.getTick();
+        }
+        return "not-playing";
     }
 
     /** หา animation จาก UUID: ลองจากรายการ emote ของ client ก่อน แล้วค่อยดูจากเป้าหมายที่อยู่ใกล้ */

@@ -15,17 +15,32 @@ import java.io.File;
 
 @Mixin(value = EmoteSerializer.class, remap = false)
 public abstract class EmoteSerializerMixin {
+    private static long craftops$startNanos;
+
     @Inject(method = "serializeEmotes", at = @At("HEAD"))
     private static void craftops$head(UUIDMap<KeyframeAnimation> emotes, File externalEmotes, CallbackInfo ci) {
         if (FolderLoader.isRoot(externalEmotes)) {
+            craftops$startNanos = System.nanoTime();
             FolderRegistry.clear();
         }
     }
 
     @Inject(method = "serializeEmotes", at = @At("RETURN"))
     private static void craftops$tail(UUIDMap<KeyframeAnimation> emotes, File dir, CallbackInfo ci) {
-        if (CraftOpsConfig.get().emote.foldersEnabled && FolderLoader.isRoot(dir)) {
-            FolderLoader.loadSubfolders(emotes, dir);
+        if (FolderLoader.isRoot(dir)) {
+            long subStart = System.nanoTime();
+            if (CraftOpsConfig.get().emote.foldersEnabled) {
+                FolderLoader.loadSubfolders(emotes, dir);
+            }
+            long end = System.nanoTime();
+            if (CraftOpsConfig.get().debug.timing) {
+                System.out.println("[CrafOps timing] serializeEmotes total=" + ms(end - craftops$startNanos)
+                        + "ms, subfolders=" + ms(end - subStart) + "ms, count=" + emotes.size());
+            }
         }
+    }
+
+    private static long ms(long nanos) {
+        return nanos / 1_000_000L;
     }
 }

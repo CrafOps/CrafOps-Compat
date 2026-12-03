@@ -22,10 +22,11 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Supplier;
 
-@Mixin(value = AbstractEmoteListWidget.class, remap = false)
+// remap ต้องเปิดไว้ เพื่อให้ refmap แปลง descriptor ที่มี GuiGraphics (Minecraft class) เป็นชื่อ runtime
+@Mixin(AbstractEmoteListWidget.class)
 public abstract class EmoteListWidgetMixin<E extends AbstractEmoteListWidget.AbstractEmoteEntry<E>> extends ObjectSelectionList<E> implements FolderHost {
 
-    @Shadow protected List<E> emotes;
+    @Shadow(remap = false) protected List<E> emotes;
     @Unique private String ef$folder = "";
     @Unique private List<AbstractEmoteListWidget.AbstractEmoteEntry<?>> ef$view = new ArrayList<>();
     @Unique private int ef$loaded = 0;
@@ -34,9 +35,8 @@ public abstract class EmoteListWidgetMixin<E extends AbstractEmoteListWidget.Abs
 
     protected EmoteListWidgetMixin() { super(null, 0, 0, 0, 0, 0); } // ไม่ถูกเรียกจริง
 
-    @Inject(method = "filter(Ljava/util/function/Supplier;)V", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "filter(Ljava/util/function/Supplier;)V", at = @At("HEAD"), cancellable = true, remap = false)
     private void ef$filter(Supplier<String> query, CallbackInfo ci) {
-        System.out.println("[EmoteFolders] filter called, emotes=" + emotes.size());
         ef$refreshCache();
         ef$rebuild(query.get());
         this.clearEntries();
