@@ -62,7 +62,7 @@ An icon or song is picked up when it has the same file name as the emote.
 
 ### Settings
 
-Open the emote wheel and click the **CrafOps icon**. Settings are saved to `config/crafops_fix.json`.
+Open the emote wheel and click the **CrafOps icon**. Settings are saved to `config/crafops_compat.json`.
 
 | Setting | Description | Default | Range |
 |---|---|:---:|:---:|
@@ -109,7 +109,7 @@ Needed no matter which module you use.
 | Sync Emote, visible only to you | Required | Not needed |
 | Sync Emote, visible to everyone nearby | Required | Required |
 
-"Required" means CrafOps-Compat together with every mod listed for the module. A server that runs the mod uses its own `config/crafops_fix.json` to decide the maximum sync distance.
+"Required" means CrafOps-Compat together with every mod listed for the module. A server that runs the mod uses its own `config/crafops_compat.json` to decide the maximum sync distance.
 
 NeoForge support is planned together with Minecraft 1.21.1.
 
@@ -132,6 +132,15 @@ NeoForge support is planned together with Minecraft 1.21.1.
 | **Author** | @PPekKunGzDev |
 | **Website** | [ppekkungz.in.th](https://ppekkungz.in.th) |
 | **License** | All Rights Reserved |
+
+### Third-Party Credits
+
+| Project | Author | Used for |
+|---|---|---|
+| [Emotecraft](https://modrinth.com/mod/emotecraft) | KosmX | The mod improved by the Emotecraft module. Subfolder loading follows the way Emotecraft loads its own emote files. |
+| [playerAnimator](https://modrinth.com/mod/playeranimator) | KosmX | Animation library used by Emotecraft |
+
+These projects belong to their authors and are covered by their own licenses. They are not included in CrafOps-Compat.
 
 © 2026 @PPekKunGzDev. All rights reserved. You may not copy, modify, re-upload, or redistribute this mod or its assets without written permission from the author.
 
