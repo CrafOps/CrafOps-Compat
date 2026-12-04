@@ -6,6 +6,7 @@
   "client": [
     "compat.emote.ClientConfigMixin",
     "compat.emote.ClientConfigSerializerMixin",
+    "compat.emote.EmoteMenuTimingMixin",
     "compat.emote.ModernChooseWheelMixin",
     "compat.emote.fix.ChangeListenerMixin",
     "compat.emote.fix.EmoteListWidgetMixin",

@@ -1,0 +1,31 @@
+{
+  "crafops_fix.button.sync_emote": "Sync Emote",
+
+  "screen.crafops_fix.emote_settings": "EMOTE SETTINGS",
+  "screen.crafops_fix.section_general": "GENERAL",
+
+  "crafops_fix.emote.folders": "EMOTE FOLDERS",
+  "crafops_fix.emote.fast_menu_pages": "WHEEL PAGES",
+  "crafops_fix.emote.cache_page_size": "LIST PAGE SIZE",
+  "crafops_fix.emote.sync_distance": "SYNC DISTANCE",
+  "crafops_fix.emote.render_distance": "VISIBLE DISTANCE",
+  "crafops_fix.debug.sync_client": "DEBUG SYNC CLIENT",
+  "crafops_fix.debug.sync_server": "DEBUG SYNC SERVER",
+  "crafops_fix.debug.timing": "DEBUG TIMING",
+
+  "crafops_fix.button.save": "SAVE",
+  "crafops_fix.button.cancel": "CANCEL",
+  "crafops_fix.button.defaults": "DEFAULTS",
+
+  "crafops_fix.status.saved": "Saved.",
+  "crafops_fix.status.invalid": "Check the numbers.",
+
+  "tooltip.crafops_fix.folders": "Load emote subfolders. Turn off to show only the root folder.",
+  "tooltip.crafops_fix.fast_menu_pages": "Pages on the emote wheel (1-50).",
+  "tooltip.crafops_fix.cache_page_size": "Emotes added per scroll step in the list (1-200).",
+  "tooltip.crafops_fix.sync_distance": "Blocks within which Sync Emote can copy a player (1-256).",
+  "tooltip.crafops_fix.render_distance": "Blocks within which other players' emotes are shown (1-128).",
+  "tooltip.crafops_fix.debug_sync_client": "Print sync details to the log on this client.",
+  "tooltip.crafops_fix.debug_sync_server": "Print sync details to the log on this server or LAN host.",
+  "tooltip.crafops_fix.debug_timing": "Print emote list load times to the log."
+}

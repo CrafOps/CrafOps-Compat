@@ -9,6 +9,7 @@ public class CrafopsCompatClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         // แต่ละโมดูลลงทะเบียนตัวเองที่นี่ ตอนนี้มีแค่ emote
+        // หน้าตั้งค่าเปิดจากปุ่มโลโก้บน emote wheel (ไม่มี keybind)
         EmoteModule.init();
 
         System.out.println("CrafOps Compat Client Initialized");

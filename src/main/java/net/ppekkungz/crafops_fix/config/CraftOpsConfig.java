@@ -11,12 +11,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Config รวมของทั้งมอด เก็บในไฟล์เดียว config/crafops_fix.json
+ * Config รวมของทั้งมอด เก็บในไฟล์เดียว config/crafops_compat.json
  * แต่ละโมดูลมี section ของตัวเอง (ตอนนี้มีแค่ emote) เพิ่มโมดูลใหม่ได้โดยเพิ่ม field ใหม่ที่นี่
  */
 public final class CraftOpsConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("crafops_fix.json");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("crafops_compat.json");
 
     private static CraftOpsConfig instance;
 
@@ -94,7 +94,7 @@ public final class CraftOpsConfig {
 
     /** ปรับค่าที่หลุดช่วงให้อยู่ในช่วงที่ใช้งานได้ */
     private void sanitize() {
-        emote.fastMenuPages = clamp(emote.fastMenuPages, 1, 70);
+        emote.fastMenuPages = clamp(emote.fastMenuPages, 1, 50);
         emote.cachePageSize = clamp(emote.cachePageSize, 1, 200);
         emote.syncDistance = clamp(emote.syncDistance, 1, 256);
         emote.renderDistance = Math.max(1.0, Math.min(emote.renderDistance, 128.0));
