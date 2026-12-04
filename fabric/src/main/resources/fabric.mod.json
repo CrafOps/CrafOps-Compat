@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "crafops-compat",
+  "version": "${version}",
+  "name": "CrafOps-Compat",
+  "description": "",
+  "authors": [
+    "@PPekKunGzDev"
+  ],
+  "contact": {
+    "homepage": "https://ppekkungz.in.th",
+    "sources": "https://github.com/CrafOps/CrafOps-Compat"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "net.ppekkungz.crafops_fix.fabric.CrafopsCompatFabricClient"
+    ],
+    "main": [
+      "net.ppekkungz.crafops_fix.fabric.CrafopsCompatFabric"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "crafops-compat.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "emotecraft": "*"
+  }
+}

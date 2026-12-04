@@ -1,0 +1,13 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+dependencies {
+    // ใช้แค่ mixin และ annotation; โค้ด common ห้ามเรียก API ของ Fabric
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    // ต้องมี Fabric API ตอน remap ไม่อย่างนั้น method ของ playerAnimator จะไม่ถูกแปลงชื่อ (AbstractMethodError)
+    modCompileOnly "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+    // compile กับ build ของ Fabric ซึ่งชื่อคลาสภายในตรงกับของ Forge
+    modCompileOnly "maven.modrinth:emotecraft:${rootProject.emotecraft_fabric}"
+    modCompileOnly "maven.modrinth:playeranimator:${rootProject.playeranimator_fabric}"
+}

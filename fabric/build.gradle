@@ -1,0 +1,55 @@
+apply plugin: 'com.gradleup.shadow'
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+loom {
+    // ใช้โฟลเดอร์ run เดิม เพื่อให้โลก, config และ emote ที่มีอยู่ยังใช้ได้
+    runs {
+        client { runDir '../run' }
+    }
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+    shadowBundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+    modImplementation "maven.modrinth:emotecraft:${rootProject.emotecraft_fabric}"
+    modImplementation "maven.modrinth:playeranimator:${rootProject.playeranimator_fabric}"
+    modImplementation "maven.modrinth:architectury-api:${rootProject.architectury_fabric}"
+
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
+}
+
+processResources {
+    def props = [version: project.version, minecraft_version: rootProject.minecraft_version,
+                 loader_version: rootProject.loader_version]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
+
+shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
+}
+
+remapJar {
+    inputFile.set shadowJar.archiveFile
+    dependsOn shadowJar
+}

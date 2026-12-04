@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "crafops_compat"
+version = "${version}"
+displayName = "CrafOps-Compat"
+displayURL = "https://ppekkungz.in.th"
+authors = "@PPekKunGzDev"
+logoFile = "icon.png"
+description = ""
+# ให้ต่อเซิร์ฟเวอร์/ไคลเอนต์ที่ไม่มีมอดนี้ได้
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.crafops_compat]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.crafops_compat]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.crafops_compat]]
+modId = "emotecraft"
+mandatory = true
+versionRange = "[2.2.7,)"
+ordering = "AFTER"
+side = "BOTH"
