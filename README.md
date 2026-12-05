@@ -2,7 +2,7 @@
 
 **Fixes and quality-of-life improvements for other mods, collected in one place.**
 
-CrafOps-Compat is a companion mod that improves the mods you already play with. More modules are planned over time. The first one is for **[Emotecraft](https://modrinth.com/mod/emotecraft)**.
+CrafOps-Compat is a companion mod that improves the mods you already play with. Each module turns on only when the mod it supports is installed, so you only need the mods you actually use. More modules are planned over time.
 
 ---
 
@@ -19,7 +19,7 @@ CrafOps-Compat is a companion mod that improves the mods you already play with. 
 | **Faster emote menu** | Files that have not changed are kept in memory, so large emote collections reopen much faster. |
 | **Sync Emote** | Join a nearby player's emote from the same point in the animation. |
 | **More wheel pages** | Set the emote wheel to anywhere from 1 to 50 pages, without restarting the game. |
-| **Emote view distance** | Choose how far away other players' emotes are shown. |
+| **Emote view distance** | Emotes of players beyond your chosen distance are hidden, and show again when they come back in range. |
 | **In-game settings** | Click the CrafOps icon on the emote wheel to change every option. |
 
 ---
@@ -77,6 +77,71 @@ Open the emote wheel and click the **CrafOps icon**. Settings are saved to `conf
 
 </details>
 
+<details>
+<summary><b>Figura</b>: players who join later see your avatar toggles</summary>
+
+### The problem
+
+Figura sends a ping only once. A player who joins after you toggled something on your action wheel sees the default look.
+
+### Features
+
+| Feature | What it does |
+|---|---|
+| **Ping memory** | Remembers the latest arguments of each of your `sync_` pings. |
+| **Resend on join** | When a new player joins, your pings are sent again once, about 5 seconds later. |
+| **Gentle on rate limits** | Pings are sent one per second, and the wait is capped at 15 seconds when many players join. |
+| **Owner only** | Only the avatar owner needs CrafOps-Compat. Viewers just use Figura. No server or backend changes. |
+
+---
+
+### Use it in your avatar
+
+Start the ping name with `sync_` and send the value you want, not a "flip" command, because players who already have it receive it again.
+
+```lua
+local armorVisible = true
+
+function pings.sync_armor(visible)
+    armorVisible = visible
+    vanilla_model.ARMOR:setVisible(visible)
+end
+
+if host:isHost() then
+    local page = action_wheel:newPage()
+    action_wheel:setPage(page)
+    page:newAction()
+        :title("Armor: hidden"):toggleTitle("Armor: shown")
+        :item("minecraft:iron_chestplate")
+        :toggled(armorVisible)
+        :onToggle(function(state) pings.sync_armor(state) end)
+end
+```
+
+Pings with other names are left alone.
+
+---
+
+### Good to know
+
+- Your avatar must be uploaded to the Figura backend, the same as for any ping.
+- A new viewer who has not finished loading your avatar when the ping arrives will miss it.
+- Players already on the server who simply walk into range do not trigger a resend.
+- Memory is cleared when you reload or change your avatar, or leave the server.
+
+---
+
+### Settings
+
+In `config/crafops_compat.json`:
+
+| Setting | Description | Default |
+|---|---|:---:|
+| `figura.resyncPings` | Resend `sync_` pings when a player joins | `true` |
+| `debug.figuraSync` | Write remembered and resent pings to the log | `false` |
+
+</details>
+
 ---
 
 ## Requirements
@@ -94,12 +159,13 @@ Needed no matter which module you use.
 
 ### By Module
 
+Install the mods of the modules you want. All of them are optional.
+
 | Module | Mod needed | Version | Fabric | Forge | Why it is needed |
 |---|---|---|:---:|:---:|---|
 | Emotecraft | [Emotecraft](https://modrinth.com/mod/emotecraft) | 2.2.7 (tested with build 50) | Required | Required | The mod this module improves |
 | Emotecraft | [playerAnimator](https://modrinth.com/mod/playeranimator) | 1.0.2 (tested with rc1) | Required | Required | Animation library used by Emotecraft |
-
-> Emotecraft is the only module right now, so Emotecraft and playerAnimator are currently required to start the game with CrafOps-Compat.
+| Figura | [Figura](https://modrinth.com/mod/figura) | 0.1.6 | Required | Required | The mod this module improves |
 
 ### Client and Server
 
@@ -108,6 +174,7 @@ Needed no matter which module you use.
 | Emote folders, faster menu, wheel pages, view distance, settings | Required | Not needed |
 | Sync Emote, visible only to you | Required | Not needed |
 | Sync Emote, visible to everyone nearby | Required | Required |
+| Figura ping resend | Required (avatar owner) | Not needed |
 
 "Required" means CrafOps-Compat together with every mod listed for the module. A server that runs the mod uses its own `config/crafops_compat.json` to decide the maximum sync distance.
 
@@ -139,9 +206,10 @@ NeoForge support is planned together with Minecraft 1.21.1.
 |---|---|---|
 | [Emotecraft](https://modrinth.com/mod/emotecraft) | KosmX | The mod improved by the Emotecraft module. Subfolder loading follows the way Emotecraft loads its own emote files. |
 | [playerAnimator](https://modrinth.com/mod/playeranimator) | KosmX | Animation library used by Emotecraft |
+| [Figura](https://modrinth.com/mod/figura) | FiguraMC | The mod improved by the Figura module |
 
 These projects belong to their authors and are covered by their own licenses. They are not included in CrafOps-Compat.
 
 © 2026 @PPekKunGzDev. All rights reserved. You may not copy, modify, re-upload, or redistribute this mod or its assets without written permission from the author.
 
-CrafOps-Compat is an independent add-on. It is not affiliated with or endorsed by Mojang, Microsoft, or the authors of Emotecraft.
+CrafOps-Compat is an independent add-on. It is not affiliated with or endorsed by Mojang, Microsoft, or the authors of Emotecraft and Figura.

@@ -3,13 +3,17 @@
   "minVersion": "0.8",
   "package": "net.ppekkungz.crafops_fix.client.mixin",
   "compatibilityLevel": "JAVA_17",
+  "plugin": "net.ppekkungz.crafops_fix.client.CraftOpsMixinPlugin",
   "client": [
     "compat.emote.ClientConfigMixin",
     "compat.emote.ClientConfigSerializerMixin",
+    "compat.emote.KeyframePlayerMixin",
     "compat.emote.ModernChooseWheelMixin",
     "compat.emote.fix.ChangeListenerMixin",
     "compat.emote.fix.EmoteListWidgetMixin",
-    "compat.emote.fix.EmoteSerializerMixin"
+    "compat.emote.fix.EmoteSerializerMixin",
+    "compat.figura.AvatarMixin",
+    "compat.figura.PingFunctionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

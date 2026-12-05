@@ -10,4 +10,5 @@ dependencies {
     // compile กับ build ของ Fabric ซึ่งชื่อคลาสภายในตรงกับของ Forge
     modCompileOnly "maven.modrinth:emotecraft:${rootProject.emotecraft_fabric}"
     modCompileOnly "maven.modrinth:playeranimator:${rootProject.playeranimator_fabric}"
+    modCompileOnly "maven.modrinth:figura:${rootProject.figura_fabric}"
 }

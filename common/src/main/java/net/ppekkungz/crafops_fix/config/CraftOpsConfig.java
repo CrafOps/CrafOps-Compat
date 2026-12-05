@@ -24,6 +24,13 @@ public final class CraftOpsConfig {
 
     public DebugSection debug = new DebugSection();
 
+    public FiguraSection figura = new FiguraSection();
+
+    public static final class FiguraSection {
+        /** ส่ง ping ชื่อ sync_ ของ avatar ตัวเองซ้ำเมื่อมีผู้เล่นเข้ามาใหม่ */
+        public boolean resyncPings = true;
+    }
+
     /** log สำหรับดีบัก ปิดไว้เป็นค่าเริ่มต้น เปิดได้เฉพาะตอนต้องการตรวจปัญหา */
     public static final class DebugSection {
         /** พิมพ์ log การซิงก์ฝั่ง client (เครื่องที่กดซิงก์) */
@@ -32,6 +39,8 @@ public final class CraftOpsConfig {
         public boolean syncServer = false;
         /** พิมพ์เวลาที่ใช้โหลด emote ตอนเปิดหน้า emote */
         public boolean timing = false;
+        /** พิมพ์การจำและส่งซ้ำ ping ของ Figura */
+        public boolean figuraSync = false;
     }
 
     public static final class EmoteSection {
@@ -76,6 +85,9 @@ public final class CraftOpsConfig {
         }
         if (instance.debug == null) {
             instance.debug = new DebugSection();
+        }
+        if (instance.figura == null) {
+            instance.figura = new FiguraSection();
         }
         instance.sanitize();
         instance.save();
